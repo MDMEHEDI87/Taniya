@@ -1,0 +1,3027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#050505" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Taniya, Will You Be Mine? — Taniya Proposal</title>
+  <meta name="description" content="A cinematic romantic digital love letter dedicated to Taniya from Mehedi Hasan." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Taniya, Will You Be Mine?" />
+  <meta property="og:description" content="A cinematic romantic digital love letter dedicated to Taniya from Mehedi Hasan." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050505'/%3E%3Cpath d='M32 52C32 52 10 38.2 10 22.8C10 15.8 15.4 10.5 22.1 10.5C26.4 10.5 30.1 12.8 32 16.1C33.9 12.8 37.6 10.5 41.9 10.5C48.6 10.5 54 15.8 54 22.8C54 38.2 32 52 32 52Z' fill='%23E50936'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-black: #050505;
+      --burgundy: #380611;
+      --crimson: #E50936;
+      --pink: #FF8FAB;
+      --rose: #FFC0CB;
+      --white: #FFFFFF;
+      --font-serif: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-black);
+      color: var(--white);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    ::selection {
+      background: rgba(229, 9, 54, 0.35);
+      color: var(--white);
+    }
+
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .app-shell {
+      position: relative;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      z-index: 20;
+    }
+
+    /* Sticky Website Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      width: 100%;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(5, 5, 5, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    .header-inner {
+      max-width: 1440px;
+      height: 64px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-btn {
+      background: none;
+      border: none;
+      color: var(--white);
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+
+    .brand-btn:hover {
+      color: var(--rose);
+    }
+
+    /* Desktop Chapter Nav */
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 26px;
+      list-style: none;
+    }
+
+    .nav-chapter-btn {
+      background: none;
+      border: none;
+      border-bottom: 1.5px solid transparent;
+      padding: 8px 0;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.3);
+      cursor: default;
+      white-space: nowrap;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-chapter-btn.reachable {
+      color: rgba(255, 255, 255, 0.68);
+      cursor: pointer;
+    }
+
+    .nav-chapter-btn.reachable:hover {
+      color: var(--rose);
+      border-bottom-color: rgba(255, 143, 171, 0.45);
+    }
+
+    .nav-chapter-btn.active {
+      color: var(--white);
+      font-weight: 600;
+      border-bottom-color: var(--crimson);
+    }
+
+    /* Mobile Progress Dots */
+    .mobile-progress {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot-btn {
+      background: none;
+      border: none;
+      min-height: 44px;
+      min-width: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: default;
+    }
+
+    .dot-btn.reachable {
+      cursor: pointer;
+    }
+
+    .dot-bar {
+      display: block;
+      height: 6px;
+      width: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .dot-btn.reachable .dot-bar {
+      background: rgba(255, 143, 171, 0.6);
+    }
+
+    .dot-btn.active .dot-bar {
+      width: 24px;
+      background: linear-gradient(90deg, var(--crimson), var(--pink));
+      box-shadow: 0 0 10px rgba(229, 9, 54, 0.75);
+    }
+
+    /* Audio Controls */
+    .audio-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .ctrl-btn {
+      min-height: 40px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(255, 255, 255, 0.88);
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .ctrl-btn:hover {
+      border-color: rgba(255, 143, 171, 0.55);
+      color: var(--white);
+    }
+
+    .ctrl-btn.active {
+      border-color: rgba(255, 143, 171, 0.65);
+      background: rgba(56, 6, 17, 0.82);
+      color: var(--rose);
+      box-shadow: 0 0 18px rgba(229, 9, 54, 0.32);
+    }
+
+    .ctrl-btn.muted {
+      color: rgba(255, 255, 255, 0.42);
+      border-color: rgba(255, 255, 255, 0.1);
+      background: transparent;
+    }
+
+    .sfx-text {
+      display: none;
+    }
+
+    /* Main Stage & Scenes */
+    .main-stage {
+      flex: 1;
+      width: 100%;
+      position: relative;
+    }
+
+    .scene {
+      display: none;
+      position: relative;
+      min-height: calc(100dvh - 118px);
+      width: 100%;
+      align-items: center;
+      padding: 48px 20px;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .scene.active {
+      display: flex;
+      opacity: 1;
+      animation: sceneFadeIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .scene-spotlight {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .grid-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .copy-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .centered-col {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .kicker {
+      font-size: 0.75rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(255, 143, 171, 0.88);
+      margin-bottom: 20px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 6vw, 5rem);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: var(--white);
+      text-wrap: balance;
+      min-height: 1.2em;
+    }
+
+    .caret {
+      display: inline-block;
+      width: 2px;
+      height: 0.82em;
+      margin-left: 5px;
+      vertical-align: middle;
+      background: var(--pink);
+      animation: blink 0.9s infinite;
+    }
+
+    .lead-text {
+      margin-top: 22px;
+      font-size: clamp(1rem, 2.2vw, 1.35rem);
+      line-height: 1.65;
+      color: rgba(255, 192, 203, 0.92);
+      max-width: 560px;
+      text-wrap: balance;
+    }
+
+    /* Scene 2 Story Lines */
+    .story-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      max-width: 680px;
+    }
+
+    .story-line {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 3vw, 2.15rem);
+      line-height: 1.36;
+      color: rgba(255, 255, 255, 0.95);
+      text-wrap: balance;
+    }
+
+    .story-line.highlight {
+      font-style: italic;
+      font-size: clamp(1.5rem, 3.5vw, 2.55rem);
+      color: var(--rose);
+    }
+
+    .hairline {
+      width: 80px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--crimson), rgba(255, 143, 171, 0.35));
+      margin: 28px 0;
+    }
+
+    .editorial-card {
+      display: none;
+      position: relative;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 143, 171, 0.2);
+      background: radial-gradient(circle at 30% 30%, rgba(229, 9, 54, 0.25), rgba(56, 6, 17, 0.72) 55%, #090204 100%);
+      aspect-ratio: 4 / 5;
+      padding: 36px;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+
+    .editorial-card::before {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      top: 15%;
+      right: -30px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 143, 171, 0.28), transparent 70%);
+      filter: blur(22px);
+    }
+
+    /* Glowing Heart & Glowing Rose */
+    .heart-halo {
+      position: relative;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 143, 171, 0.16);
+      background: rgba(56, 6, 17, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+    }
+
+    .heart-halo::after {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      border-radius: 50%;
+      border: 1px solid rgba(229, 9, 54, 0.22);
+    }
+
+    .glowing-heart-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .glowing-heart-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -24px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(229, 9, 54, 0.45) 0%, rgba(255, 143, 171, 0.16) 52%, transparent 74%);
+      filter: blur(18px);
+      animation: auraBreathe 5.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .heart-svg {
+      position: relative;
+      width: 82px;
+      height: 82px;
+      animation: heartbeat 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+
+    .rose-stage {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rose-stage::before {
+      content: "";
+      position: absolute;
+      inset: -16px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(229, 9, 54, 0.48) 0%, rgba(255, 143, 171, 0.18) 45%, transparent 72%);
+      filter: blur(22px);
+      animation: auraBreathe 6s ease-in-out infinite;
+    }
+
+    .rose-svg {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      animation: roseFloat 7s ease-in-out infinite;
+      filter: drop-shadow(0 0 26px rgba(229, 9, 54, 0.65));
+    }
+
+    /* Buttons */
+    .btn-row {
+      margin-top: 38px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: center;
+      gap: 14px;
+      width: 100%;
+      max-width: 580px;
+    }
+
+    .btn-primary {
+      min-height: 52px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(90deg, var(--crimson), #F23863, var(--pink));
+      color: var(--white);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 0 26px rgba(229, 9, 54, 0.46), 0 0 50px rgba(255, 143, 171, 0.22);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 36px rgba(229, 9, 54, 0.7), 0 0 68px rgba(255, 143, 171, 0.36);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      min-height: 52px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 143, 171, 0.5);
+      background: rgba(56, 6, 17, 0.52);
+      color: var(--white);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 0 20px rgba(229, 9, 54, 0.25);
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(229, 9, 54, 0.24);
+      border-color: var(--pink);
+    }
+
+    .btn-transparent {
+      min-height: 52px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--white);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .btn-transparent:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 192, 203, 0.75);
+    }
+
+    .proposal-heading {
+      font-family: var(--font-serif);
+      font-size: clamp(2.6rem, 6.5vw, 5.25rem);
+      font-weight: 600;
+      line-height: 1.06;
+      color: var(--white);
+      text-shadow: 0 0 24px rgba(229, 9, 54, 0.4);
+      text-wrap: balance;
+    }
+
+    .proposal-heading .name-line {
+      display: block;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--rose);
+      margin-bottom: 4px;
+    }
+
+    .signature-box {
+      margin-top: 36px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(255, 143, 171, 0.26);
+      width: 100%;
+      max-width: 320px;
+    }
+
+    .signature-intro {
+      font-size: 0.9rem;
+      color: rgba(255, 192, 203, 0.8);
+    }
+
+    .signature-name {
+      margin-top: 8px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 2.1rem;
+      color: var(--white);
+    }
+
+    /* Staggered reveals */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    .scene.active .reveal {
+      animation: fadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .delay-1 { animation-delay: 0.15s !important; }
+    .delay-2 { animation-delay: 0.5s !important; }
+    .delay-3 { animation-delay: 0.95s !important; }
+    .delay-4 { animation-delay: 1.4s !important; }
+    .delay-5 { animation-delay: 1.85s !important; }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(5, 5, 5, 0.9);
+      padding: 14px 20px calc(14px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .footer-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.42);
+      text-align: center;
+    }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 640px) {
+      .header-inner { padding: 0 32px; }
+      .scene { padding: 64px 32px; }
+      .btn-row { flex-direction: row; align-items: center; gap: 20px; }
+      .heart-halo { width: 250px; height: 250px; }
+      .rose-stage { width: 260px; height: 260px; }
+      .footer-inner { flex-direction: row; text-align: left; }
+    }
+
+    @media (min-width: 1024px) {
+      .header-inner { padding: 0 56px; }
+      .scene { padding: 72px 56px; }
+      .desktop-nav { display: flex; }
+      .mobile-progress { display: none; }
+      .sfx-text { display: inline; }
+      .grid-split {
+        grid-template-columns: 7fr 5fr;
+        gap: 64px;
+      }
+      .grid-split.reverse {
+        grid-template-columns: 5fr 7fr;
+      }
+      .copy-col {
+        align-items: flex-start;
+        text-align: left;
+      }
+      .editorial-card { display: flex; }
+      .heart-halo { width: 320px; height: 320px; }
+      .rose-stage { width: 300px; height: 300px; }
+    }
+
+    /* Animations */
+    @keyframes sceneFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 18px rgba(229, 9, 54, 0.55)); }
+      18% { transform: scale(1.09); filter: drop-shadow(0 0 28px rgba(255, 143, 171, 0.78)); }
+      32% { transform: scale(1.01); filter: drop-shadow(0 0 20px rgba(229, 9, 54, 0.6)); }
+      46% { transform: scale(1.06); filter: drop-shadow(0 0 26px rgba(255, 143, 171, 0.7)); }
+    }
+
+    @keyframes roseFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-10px) scale(1.02); }
+    }
+
+    @keyframes auraBreathe {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.75; transform: scale(1.08); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .heart-svg, .rose-svg, .glowing-heart-wrap::before, .rose-stage::before, .caret {
+        animation: none !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- Top Website Header -->
+    <header class="site-header">
+      <div class="header-inner">
+        <button type="button" id="brand-home" class="brand-btn">Taniya Proposal</button>
+
+        <nav aria-label="Story chapters">
+          <ul class="desktop-nav" id="desktop-nav">
+            <li><button type="button" class="nav-chapter-btn active" data-scene="1">01. Beginning</button></li>
+            <li><button type="button" class="nav-chapter-btn" data-scene="2">02. Our Story</button></li>
+            <li><button type="button" class="nav-chapter-btn" data-scene="3">03. Confession</button></li>
+            <li><button type="button" class="nav-chapter-btn" data-scene="4">04. Proposal</button></li>
+            <li><button type="button" class="nav-chapter-btn" data-scene="5">05. Answer</button></li>
+          </ul>
+          <div class="mobile-progress" id="mobile-progress">
+            <button type="button" class="dot-btn active" data-scene="1" aria-label="Scene 1"><span class="dot-bar"></span></button>
+            <button type="button" class="dot-btn" data-scene="2" aria-label="Scene 2"><span class="dot-bar"></span></button>
+            <button type="button" class="dot-btn" data-scene="3" aria-label="Scene 3"><span class="dot-bar"></span></button>
+            <button type="button" class="dot-btn" data-scene="4" aria-label="Scene 4"><span class="dot-bar"></span></button>
+            <button type="button" class="dot-btn" data-scene="5" aria-label="Scene 5"><span class="dot-bar"></span></button>
+          </div>
+        </nav>
+
+        <div class="audio-controls">
+          <button type="button" id="btn-sfx" class="ctrl-btn" aria-pressed="true" aria-label="Toggle sound effects">
+            <span id="sfx-icon">🔊</span>
+            <span class="sfx-text">SFX</span>
+          </button>
+          <button type="button" id="btn-music" class="ctrl-btn" aria-pressed="false" aria-label="Play or pause music">
+            <span>🎵</span>
+            <span id="music-label">Play Music</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-stage">
+      <!-- SCENE 01 — THE BEGINNING -->
+      <section id="scene-1" class="scene active" aria-label="The Beginning">
+        <div class="scene-spotlight" style="background: radial-gradient(circle at 70% 45%, rgba(229,9,54,0.2) 0%, rgba(56,6,17,0.58) 38%, rgba(5,5,5,0) 72%);"></div>
+        <div class="container">
+          <div class="grid-split">
+            <div class="copy-col">
+              <p class="kicker reveal delay-1" id="s1-label"></p>
+              <h1 class="hero-title"><span id="typed-greeting"></span><span id="greeting-caret" class="caret" aria-hidden="true"></span></h1>
+              <p class="lead-text reveal delay-3" id="s1-subtitle"></p>
+              <div style="margin-top: 38px;" class="reveal delay-4">
+                <button type="button" class="btn-primary" id="btn-to-s2"></button>
+              </div>
+            </div>
+            <div class="reveal delay-1">
+              <div class="heart-halo">
+                <div class="glowing-heart-wrap">
+                  <svg class="heart-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="hGrad1" x1="12" y1="12" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#FF8FAB"/><stop offset="45%" stop-color="#E50936"/><stop offset="100%" stop-color="#8E0522"/>
+                      </linearGradient>
+                    </defs>
+                    <path d="M32 54C32 54 9 39.2 9 23.2C9 15.6 15.1 10 22.3 10C26.9 10 30.2 12.4 32 16C33.8 12.4 37.1 10 41.7 10C48.9 10 55 15.6 55 23.2C55 39.2 32 54 32 54Z" fill="url(#hGrad1)"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 02 — A LITTLE STORY -->
+      <section id="scene-2" class="scene" aria-label="A Little Story">
+        <div class="scene-spotlight" style="background: radial-gradient(circle at 30% 45%, rgba(56,6,17,0.7) 0%, rgba(255,143,171,0.1) 38%, rgba(5,5,5,0) 72%);"></div>
+        <div class="container">
+          <div class="grid-split">
+            <div class="copy-col">
+              <p class="kicker reveal delay-1" id="s2-label"></p>
+              <div class="story-lines">
+                <p class="story-line reveal delay-1" id="s2-l1"></p>
+                <p class="story-line reveal delay-2" id="s2-l2"></p>
+                <p class="story-line highlight reveal delay-3" id="s2-l3"></p>
+              </div>
+              <div class="hairline reveal delay-4"></div>
+              <p class="lead-text reveal delay-4" style="margin-top: 0;" id="s2-closing"></p>
+              <div style="margin-top: 38px;" class="reveal delay-5">
+                <button type="button" class="btn-secondary" id="btn-to-s3"></button>
+              </div>
+            </div>
+            <div class="editorial-card reveal delay-2">
+              <p class="kicker" style="margin-bottom: 10px;">Dedicated to Taniya</p>
+              <p style="font-family: var(--font-serif); font-style: italic; font-size: 1.75rem; line-height: 1.35; color: rgba(255,255,255,0.95);">
+                “Ordinary moments quietly turn unforgettable with the right person.”
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 03 — MY CONFESSION -->
+      <section id="scene-3" class="scene" aria-label="My Confession">
+        <div class="scene-spotlight" style="background: radial-gradient(circle at 35% 48%, rgba(229,9,54,0.24) 0%, rgba(56,6,17,0.56) 36%, rgba(5,5,5,0) 72%);"></div>
+        <div class="container">
+          <div class="grid-split reverse">
+            <div class="reveal delay-1">
+              <div class="rose-stage">
+                <svg class="rose-svg" viewBox="0 0 200 220" fill="none" aria-label="Glowing crimson red rose">
+                  <defs>
+                    <radialGradient id="petalOuter" cx="50%" cy="42%" r="55%">
+                      <stop offset="0%" stop-color="#E50936"/>
+                      <stop offset="65%" stop-color="#8A0723"/>
+                      <stop offset="100%" stop-color="#380611"/>
+                    </radialGradient>
+                    <radialGradient id="petalInner" cx="45%" cy="38%" r="55%">
+                      <stop offset="0%" stop-color="#FF8FAB"/>
+                      <stop offset="40%" stop-color="#E50936"/>
+                      <stop offset="100%" stop-color="#6E061C"/>
+                    </radialGradient>
+                  </defs>
+                  <!-- Stem & Leaves -->
+                  <path d="M100 134 C99 162 98 188 100 212" stroke="#2D5E40" stroke-width="5" stroke-linecap="round"/>
+                  <path d="M99 168 C74 162 63 148 70 138 C82 142 93 153 99 168Z" fill="#2A583B"/>
+                  <path d="M100 182 C124 176 136 164 129 154 C117 157 107 167 100 182Z" fill="#356E4B"/>
+                  <!-- Outer Petals -->
+                  <path d="M100 138 C64 134 40 105 46 72 C52 46 76 34 100 40 C124 34 148 46 154 72 C160 105 136 134 100 138Z" fill="url(#petalOuter)"/>
+                  <path d="M54 88 C42 66 56 38 82 36 C96 35 104 44 100 62 C95 85 72 104 54 88Z" fill="#A8082A" opacity="0.88"/>
+                  <path d="M146 88 C158 66 144 38 118 36 C104 35 96 44 100 62 C105 85 128 104 146 88Z" fill="#940624" opacity="0.88"/>
+                  <!-- Middle & Inner Rose Spiral -->
+                  <path d="M100 124 C74 120 58 98 64 74 C70 50 100 38 100 38 C100 38 130 50 136 74 C142 98 126 120 100 124Z" fill="url(#petalInner)"/>
+                  <path d="M100 108 C83 105 74 90 79 73 C84 58 100 52 100 52 C100 52 116 58 121 73 C126 90 117 105 100 108Z" fill="#E50936"/>
+                  <path d="M100 92 C90 90 85 81 89 71 C93 62 107 62 111 71 C115 81 110 90 100 92Z" fill="#FF8FAB" opacity="0.65"/>
+                  <path d="M96 78 C96 71 105 69 107 76 C108 82 101 86 95 83" stroke="#FFC0CB" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+                  <!-- Dewdrops -->
+                  <circle cx="74" cy="70" r="2" fill="#FFFFFF" opacity="0.85"/>
+                  <circle cx="122" cy="84" r="2.2" fill="#FFFFFF" opacity="0.8"/>
+                  <circle cx="88" cy="108" r="1.6" fill="#FFC0CB" opacity="0.8"/>
+                </svg>
+              </div>
+            </div>
+            <div class="copy-col">
+              <p class="kicker reveal delay-1" id="s3-label"></p>
+              <p class="lead-text reveal delay-2" style="margin-top: 0; margin-bottom: 18px;" id="s3-opening"></p>
+              <h2 class="hero-title" style="font-size: clamp(2rem, 4.5vw, 3.75rem); min-height: auto;" id="s3-confession"></h2>
+              <p class="lead-text reveal delay-4" id="s3-promise"></p>
+              <div style="margin-top: 38px;" class="reveal delay-5">
+                <button type="button" class="btn-primary" id="btn-to-s4"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 04 — THE PROPOSAL -->
+      <section id="scene-4" class="scene" aria-label="The Proposal">
+        <div class="scene-spotlight" style="background: radial-gradient(circle at 50% 42%, rgba(229,9,54,0.3) 0%, rgba(255,143,171,0.14) 36%, rgba(56,6,17,0.48) 58%, rgba(5,5,5,0) 80%);"></div>
+        <div class="container">
+          <div class="centered-col">
+            <p class="kicker reveal delay-1" id="s4-label"></p>
+            <div class="glowing-heart-wrap reveal delay-1" style="margin-bottom: 28px;">
+              <svg class="heart-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="hGrad2" x1="12" y1="12" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FF8FAB"/><stop offset="45%" stop-color="#E50936"/><stop offset="100%" stop-color="#8E0522"/>
+                  </linearGradient>
+                </defs>
+                <path d="M32 54C32 54 9 39.2 9 23.2C9 15.6 15.1 10 22.3 10C26.9 10 30.2 12.4 32 16C33.8 12.4 37.1 10 41.7 10C48.9 10 55 15.6 55 23.2C55 39.2 32 54 32 54Z" fill="url(#hGrad2)"/>
+              </svg>
+            </div>
+            <h1 class="proposal-heading reveal delay-2">
+              <span class="name-line" id="s4-top"></span>
+              <span id="s4-question"></span>
+            </h1>
+            <p class="lead-text reveal delay-3" style="max-width: 640px;" id="s4-support"></p>
+            <div class="btn-row reveal delay-4">
+              <button type="button" class="btn-primary" id="btn-yes"></button>
+              <button type="button" class="btn-transparent" id="btn-time"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 05 — HER ANSWER -->
+      <section id="scene-5" class="scene" aria-label="Her Answer">
+        <div id="s5-spotlight" class="scene-spotlight"></div>
+        <div class="container">
+          <div class="centered-col">
+            <p class="kicker reveal delay-1" id="s5-label"></p>
+            <div id="s5-visual" class="reveal delay-1" style="margin-bottom: 28px;"></div>
+            <h1 class="hero-title reveal delay-2" style="min-height: auto;" id="s5-headline"></h1>
+            <div id="s5-body" class="lead-text reveal delay-3" style="max-width: 600px;"></div>
+            <div class="signature-box reveal delay-4">
+              <p class="signature-intro" id="s5-sig-intro"></p>
+              <p class="signature-name" id="s5-sig-name"></p>
+            </div>
+            <div style="margin-top: 38px;" class="reveal delay-5">
+              <button type="button" class="btn-secondary" id="btn-replay"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span id="footer-project">Taniya Proposal</span>
+        <span id="footer-dedication">Written by Mehedi Hasan · Dedicated to Taniya</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    /* ============================================================
+       EDITABLE CONFIGURATION — Change any name or message here
+       ============================================================ */
+    const CONFIG = {
+      projectName: "Taniya Proposal",
+      senderName: "Mehedi Hasan",
+      recipientName: "Taniya",
+      customAudioUrl: "./romantic-theme.mp3", // Optional MP3 in the same folder
+      scene1: {
+        label: "Scene 01 · The Beginning",
+        greeting: "Hey Taniya... ❤️",
+        subtitle: "There is something special I've been wanting to tell you.",
+        buttonText: "BEGIN OUR STORY →"
+      },
+      scene2: {
+        label: "Scene 02 · A Little Story",
+        line1: "Sometimes, someone comes into your life unexpectedly...",
+        line2: "And slowly, ordinary conversations start feeling a little more special.",
+        line3: "I don't know exactly when it happened, but somewhere along the way, you became someone special to me, Taniya.",
+        closing: "Every little conversation gives me another reason to smile.",
+        buttonText: "LET ME TELL YOU MORE →"
+      },
+      scene3: {
+        label: "Scene 03 · My Confession",
+        opening: "There's something I don't want to keep hidden anymore...",
+        confession: "I've started feeling something more than friendship for you.",
+        promise: "And honestly, I'd love the chance to get to know you more, care for you, and create beautiful memories together.",
+        buttonText: "ONE LAST QUESTION... →"
+      },
+      scene4: {
+        label: "Scene 04 · The Proposal",
+        headingTop: "Taniya,",
+        headingQuestion: "Will You Be Mine? ❤️",
+        supporting: "I can't promise that every moment will be perfect, but I can promise honesty, care, respect, and a genuine desire to make beautiful memories with you.",
+        yesButtonText: "YES, LET'S GIVE IT A CHANCE ❤️",
+        timeButtonText: "I NEED SOME TIME 🤍"
+      },
+      scene5Yes: {
+        label: "Scene 05 · A New Beginning",
+        headline: "You just made my heart smile, Taniya! ❤️",
+        paragraphs: ["Here's to the beautiful memories we may create together."],
+        signatureIntro: "With all my sincerity,",
+        signatureName: "Mehedi Hasan ❤️",
+        replayButtonText: "↺ EXPERIENCE IT AGAIN"
+      },
+      scene5Time: {
+        label: "Scene 05 · With Care & Respect",
+        headline: "That's completely okay, Taniya. 🤍",
+        paragraphs: [
+          "Take your time. I respect your feelings, and there's absolutely no pressure.",
+          "Thank you for being honest with me."
+        ],
+        signatureIntro: "With warmth and respect,",
+        signatureName: "Mehedi Hasan",
+        replayButtonText: "↺ EXPERIENCE IT AGAIN"
+      }
+    };
+
+    /* ============================================================
+       AUDIO ENGINE (Never autoplays; Web Audio Piano + Optional MP3)
+       ============================================================ */
+    const AudioEngine = (() => {
+      let ctx = null;
+      let masterGain = null;
+      let musicTimer = null;
+      let customAudio = null;
+      let usingCustom = false;
+      let isPlaying = false;
+      let sfxEnabled = true;
+      let chordIndex = 0;
+
+      const chords = [
+        [174.61, 220.0, 261.63, 329.63, 440.0],
+        [146.83, 220.0, 261.63, 329.63, 392.0],
+        [116.54, 174.61, 220.0, 293.66, 349.23],
+        [130.81, 196.0, 220.0, 293.66, 329.63]
+      ];
+
+      function ensureContext() {
+        if (!ctx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          ctx = new Ctx();
+          masterGain = ctx.createGain();
+          masterGain.gain.value = 0.28;
+          masterGain.connect(ctx.destination);
+        }
+        if (ctx.state === "suspended") ctx.resume();
+        return ctx;
+      }
+
+      function playChord() {
+        if (!ctx || !masterGain || !isPlaying || usingCustom) return;
+        const notes = chords[chordIndex % chords.length];
+        chordIndex++;
+        const now = ctx.currentTime;
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const filter = ctx.createBiquadFilter();
+          const gain = ctx.createGain();
+          osc.type = idx === 0 ? "sine" : "triangle";
+          osc.frequency.setValueAtTime(freq, now);
+          filter.type = "lowpass";
+          filter.frequency.setValueAtTime(950, now);
+          const start = now + idx * 0.24;
+          const peak = idx === 0 ? 0.14 : 0.065;
+          gain.gain.setValueAtTime(0.0001, start);
+          gain.gain.exponentialRampToValueAtTime(peak, start + 0.35);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + 3.4);
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(masterGain);
+          osc.start(start);
+          osc.stop(start + 3.5);
+        });
+      }
+
+      async function startMusic() {
+        if (isPlaying) return true;
+        isPlaying = true;
+        try {
+          const res = await fetch(CONFIG.customAudioUrl, { method: "HEAD" });
+          const type = res.headers.get("content-type") || "";
+          if (res.ok && type.startsWith("audio/")) {
+            usingCustom = true;
+            customAudio = new Audio(CONFIG.customAudioUrl);
+            customAudio.loop = true;
+            customAudio.volume = 0.45;
+            await customAudio.play();
+            return true;
+          }
+        } catch (e) {}
+        usingCustom = false;
+        if (!ensureContext()) { isPlaying = false; return false; }
+        playChord();
+        musicTimer = setInterval(playChord, 3600);
+        return true;
+      }
+
+      function stopMusic() {
+        isPlaying = false;
+        if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
+        if (customAudio) { customAudio.pause(); customAudio.currentTime = 0; customAudio = null; }
+        usingCustom = false;
+      }
+
+      function playNotes(freqs, step, peak, type = "sine") {
+        if (!sfxEnabled) return;
+        const c = ensureContext();
+        if (!c) return;
+        const now = c.currentTime;
+        freqs.forEach((f, idx) => {
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(f, now + idx * step);
+          gain.gain.setValueAtTime(0.0001, now + idx * step);
+          gain.gain.exponentialRampToValueAtTime(peak, now + idx * step + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * step + 0.9);
+          osc.connect(gain);
+          gain.connect(c.destination);
+          osc.start(now + idx * step);
+          osc.stop(now + idx * step + 1);
+        });
+      }
+
+      return {
+        startMusic,
+        stopMusic,
+        isMusicPlaying: () => isPlaying,
+        setSfx: (v) => { sfxEnabled = v; },
+        getSfx: () => sfxEnabled,
+        playTransition: () => playNotes([523.25, 659.25, 783.99], 0.07, 0.04),
+        playSpark: () => {
+          const n = [659.25, 783.99, 880, 1046.5];
+          playNotes([n[Math.floor(Math.random() * n.length)]], 0, 0.025);
+        },
+        playYes: () => playNotes([349.23, 440, 523.25, 659.25, 880, 1046.5], 0.085, 0.055, "triangle"),
+        playTime: () => playNotes([349.23, 440, 523.25], 0.14, 0.035)
+      };
+    })();
+
+    /* ============================================================
+       STATE & SCENE NAVIGATION
+       ============================================================ */
+    let currentScene = 1;
+    let maxReached = 1;
+    let currentAnswer = null;
+    let typingTimer = null;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function populateContent() {
+      document.getElementById("brand-home").textContent = CONFIG.projectName;
+      document.getElementById("footer-project").textContent = CONFIG.projectName;
+      document.getElementById("footer-dedication").textContent =
+        "Written by " + CONFIG.senderName + " · Dedicated to " + CONFIG.recipientName;
+
+      document.getElementById("s1-label").textContent = CONFIG.scene1.label;
+      document.getElementById("s1-subtitle").textContent = CONFIG.scene1.subtitle;
+      document.getElementById("btn-to-s2").textContent = CONFIG.scene1.buttonText;
+
+      document.getElementById("s2-label").textContent = CONFIG.scene2.label;
+      document.getElementById("s2-l1").textContent = CONFIG.scene2.line1;
+      document.getElementById("s2-l2").textContent = CONFIG.scene2.line2;
+      document.getElementById("s2-l3").textContent = CONFIG.scene2.line3;
+      document.getElementById("s2-closing").textContent = CONFIG.scene2.closing;
+      document.getElementById("btn-to-s3").textContent = CONFIG.scene2.buttonText;
+
+      document.getElementById("s3-label").textContent = CONFIG.scene3.label;
+      document.getElementById("s3-opening").textContent = CONFIG.scene3.opening;
+      document.getElementById("s3-confession").textContent = CONFIG.scene3.confession;
+      document.getElementById("s3-promise").textContent = CONFIG.scene3.promise;
+      document.getElementById("btn-to-s4").textContent = CONFIG.scene3.buttonText;
+
+      document.getElementById("s4-label").textContent = CONFIG.scene4.label;
+      document.getElementById("s4-top").textContent = CONFIG.scene4.headingTop;
+      document.getElementById("s4-question").textContent = CONFIG.scene4.headingQuestion;
+      document.getElementById("s4-support").textContent = CONFIG.scene4.supporting;
+      document.getElementById("btn-yes").textContent = CONFIG.scene4.yesButtonText;
+      document.getElementById("btn-time").textContent = CONFIG.scene4.timeButtonText;
+    }
+
+    function runTypewriter() {
+      const target = document.getElementById("typed-greeting");
+      const caret = document.getElementById("greeting-caret");
+      const text = CONFIG.scene1.greeting;
+      if (typingTimer) { clearInterval(typingTimer); typingTimer = null; }
+      if (prefersReducedMotion) {
+        target.textContent = text;
+        caret.style.display = "none";
+        return;
+      }
+      target.textContent = "";
+      caret.style.display = "inline-block";
+      let i = 0;
+      setTimeout(() => {
+        typingTimer = setInterval(() => {
+          i++;
+          target.textContent = text.slice(0, i);
+          if (i >= text.length) {
+            clearInterval(typingTimer);
+            typingTimer = null;
+          }
+        }, 65);
+      }, 350);
+    }
+
+    function updateNavState() {
+      document.querySelectorAll(".nav-chapter-btn, .dot-btn").forEach((btn) => {
+        const s = Number(btn.getAttribute("data-scene"));
+        btn.classList.toggle("active", s === currentScene);
+        btn.classList.toggle("reachable", s <= maxReached && s < 5);
+      });
+    }
+
+    function goToScene(nextScene) {
+      document.getElementById("scene-" + currentScene).classList.remove("active");
+      currentScene = nextScene;
+      if (nextScene > maxReached) maxReached = nextScene;
+      const el = document.getElementById("scene-" + currentScene);
+      el.classList.add("active");
+      updateNavState();
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+      if (nextScene === 1) runTypewriter();
+    }
+
+    function renderScene5(answer) {
+      const data = answer === "yes" ? CONFIG.scene5Yes : CONFIG.scene5Time;
+      const spotlight = document.getElementById("s5-spotlight");
+      const visual = document.getElementById("s5-visual");
+
+      if (answer === "yes") {
+        spotlight.style.background =
+          "radial-gradient(circle at 50% 42%, rgba(229,9,54,0.34) 0%, rgba(255,143,171,0.16) 38%, rgba(56,6,17,0.5) 60%, rgba(5,5,5,0) 80%)";
+        visual.innerHTML = `<div class="glowing-heart-wrap"><svg class="heart-svg" viewBox="0 0 64 64" fill="none"><path d="M32 54C32 54 9 39.2 9 23.2C9 15.6 15.1 10 22.3 10C26.9 10 30.2 12.4 32 16C33.8 12.4 37.1 10 41.7 10C48.9 10 55 15.6 55 23.2C55 39.2 32 54 32 54Z" fill="#E50936"/></svg></div>`;
+      } else {
+        spotlight.style.background =
+          "radial-gradient(circle at 50% 42%, rgba(255,192,203,0.14) 0%, rgba(56,6,17,0.42) 42%, rgba(5,5,5,0) 75%)";
+        visual.innerHTML = `<div class="rose-stage" style="width:170px;height:170px;"><svg class="rose-svg" viewBox="0 0 200 220" fill="none"><path d="M100 134 C99 162 98 188 100 212" stroke="#2D5E40" stroke-width="5" stroke-linecap="round"/><path d="M100 138 C64 134 40 105 46 72 C52 46 76 34 100 40 C124 34 148 46 154 72 C160 105 136 134 100 138Z" fill="#8A0723"/><path d="M100 124 C74 120 58 98 64 74 C70 50 100 38 100 38 C100 38 130 50 136 74 C142 98 126 120 100 124Z" fill="#E50936"/><path d="M100 92 C90 90 85 81 89 71 C93 62 107 62 111 71 C115 81 110 90 100 92Z" fill="#FF8FAB" opacity="0.7"/></svg></div>`;
+      }
+
+      document.getElementById("s5-label").textContent = data.label;
+      document.getElementById("s5-headline").textContent = data.headline;
+      document.getElementById("s5-body").innerHTML = data.paragraphs
+        .map((p) => `<p style="margin-bottom: 12px;">${p}</p>`)
+        .join("");
+      document.getElementById("s5-sig-intro").textContent = data.signatureIntro;
+      document.getElementById("s5-sig-name").textContent = data.signatureName;
+      document.getElementById("btn-replay").textContent = data.replayButtonText;
+    }
+
+    document.getElementById("btn-to-s2").addEventListener("click", () => { AudioEngine.playTransition(); goToScene(2); });
+    document.getElementById("btn-to-s3").addEventListener("click", () => { AudioEngine.playTransition(); goToScene(3); });
+    document.getElementById("btn-to-s4").addEventListener("click", () => { AudioEngine.playTransition(); goToScene(4); });
+
+    document.getElementById("btn-yes").addEventListener("click", () => {
+      AudioEngine.playYes();
+      currentAnswer = "yes";
+      renderScene5("yes");
+      goToScene(5);
+    });
+
+    document.getElementById("btn-time").addEventListener("click", () => {
+      AudioEngine.playTime();
+      currentAnswer = "time";
+      renderScene5("time");
+      goToScene(5);
+    });
+
+    document.getElementById("btn-replay").addEventListener("click", () => {
+      AudioEngine.playTransition();
+      currentAnswer = null;
+      maxReached = 1;
+      goToScene(1);
+    });
+
+    document.getElementById("brand-home").addEventListener("click", () => {
+      AudioEngine.playTransition();
+      currentAnswer = null;
+      goToScene(1);
+    });
+
+    document.querySelectorAll(".nav-chapter-btn, .dot-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const s = Number(btn.getAttribute("data-scene"));
+        if (s <= maxReached && s < 5) {
+          AudioEngine.playTransition();
+          currentAnswer = null;
+          goToScene(s);
+        }
+      });
+    });
+
+    document.getElementById("btn-music").addEventListener("click", async () => {
+      const btn = document.getElementById("btn-music");
+      const label = document.getElementById("music-label");
+      if (AudioEngine.isMusicPlaying()) {
+        AudioEngine.stopMusic();
+        btn.classList.remove("active");
+        btn.setAttribute("aria-pressed", "false");
+        label.textContent = "Play Music";
+      } else {
+        const ok = await AudioEngine.startMusic();
+        if (ok) {
+          btn.classList.add("active");
+          btn.setAttribute("aria-pressed", "true");
+          label.textContent = "Music On";
+        }
+      }
+    });
+
+    document.getElementById("btn-sfx").addEventListener("click", () => {
+      const next = !AudioEngine.getSfx();
+      AudioEngine.setSfx(next);
+      const btn = document.getElementById("btn-sfx");
+      document.getElementById("sfx-icon").textContent = next ? "🔊" : "🔇";
+      btn.classList.toggle("muted", !next);
+      btn.setAttribute("aria-pressed", String(next));
+    });
+
+    /* ============================================================
+       CANVAS PARTICLES, ROSE PETALS, HEARTS & FIREWORKS
+       ============================================================ */
+    (() => {
+      const canvas = document.getElementById("fx-canvas");
+      const ctx = canvas.getContext("2d");
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+      const isMobile = width < 640;
+
+      const EMBER_COLORS = ["#E50936", "#FF8FAB", "#FFC0CB", "#FFFFFF"];
+      const PETAL_COLORS = ["#E50936", "#9E0B29", "#FF8FAB", "#C81E46"];
+      const HEART_COLORS = ["#E50936", "#FF8FAB", "#FFC0CB"];
+
+      const embers = Array.from({ length: isMobile ? 24 : 48 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.22,
+        vy: -0.15 - Math.random() * 0.3,
+        r: 1.1 + Math.random() * 2,
+        alpha: 0.25 + Math.random() * 0.55,
+        phase: Math.random() * Math.PI * 2,
+        color: EMBER_COLORS[Math.floor(Math.random() * EMBER_COLORS.length)]
+      }));
+
+      const petals = [];
+      const hearts = [];
+      const fireworks = [];
+
+      function newPetal(top) {
+        return {
+          x: Math.random() * width,
+          y: top ? -20 - Math.random() * 40 : Math.random() * height,
+          vx: (Math.random() - 0.4) * 0.5,
+          vy: 0.7 + Math.random() * 1.1,
+          size: 6 + Math.random() * 7,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.025,
+          sway: Math.random() * Math.PI * 2,
+          color: PETAL_COLORS[Math.floor(Math.random() * PETAL_COLORS.length)],
+          alpha: 0.45 + Math.random() * 0.38
+        };
+      }
+
+      function spawnTapHearts(x, y) {
+        if (prefersReducedMotion) return;
+        for (let i = 0; i < 5; i++) {
+          hearts.push({
+            x: x + (Math.random() - 0.5) * 18,
+            y: y + (Math.random() - 0.5) * 14,
+            vx: (Math.random() - 0.5) * 1.35,
+            vy: -1.1 - Math.random() * 1.6,
+            size: 10 + Math.random() * 9,
+            alpha: 0.9,
+            life: 0,
+            maxLife: 60 + Math.random() * 25,
+            color: HEART_COLORS[Math.floor(Math.random() * HEART_COLORS.length)]
+          });
+        }
+        if (hearts.length > 75) hearts.splice(0, hearts.length - 75);
+      }
+
+      function spawnFirework() {
+        const cx = width * (0.15 + Math.random() * 0.7);
+        const cy = height * (0.14 + Math.random() * 0.44);
+        const count = isMobile ? 22 : 34;
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + Math.random() * 0.12;
+          const speed = 1.4 + Math.random() * 3.4;
+          fireworks.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            r: 1.5 + Math.random() * 2,
+            alpha: 0.95,
+            decay: 0.012 + Math.random() * 0.012,
+            color: EMBER_COLORS[Math.floor(Math.random() * EMBER_COLORS.length)]
+          });
+        }
+        if (fireworks.length > 220) fireworks.splice(0, fireworks.length - 220);
+      }
+
+      function drawHeart(x, y, size, color, alpha) {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+        ctx.fillStyle = color;
+        ctx.translate(x, y);
+        const s = size * 0.5;
+        ctx.beginPath();
+        ctx.moveTo(0, s * 0.45);
+        ctx.bezierCurveTo(-s, -s * 0.25, -s * 0.55, -s * 1.15, 0, -s * 0.45);
+        ctx.bezierCurveTo(s * 0.55, -s * 1.15, s, -s * 0.25, 0, s * 0.45);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      window.addEventListener("resize", () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      window.addEventListener("pointerdown", (e) => {
+        spawnTapHearts(e.clientX, e.clientY);
+        if (!e.target.closest("button, a")) AudioEngine.playSpark();
+      });
+
+      if (prefersReducedMotion) {
+        for (const e of embers) {
+          ctx.globalAlpha = e.alpha * 0.7;
+          ctx.fillStyle = e.color;
+          ctx.beginPath();
+          ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        return;
+      }
+
+      let tick = 0;
+      function frame() {
+        tick++;
+        ctx.clearRect(0, 0, width, height);
+        const isYes = currentScene === 5 && currentAnswer === "yes";
+        const targetPetals = isYes ? (isMobile ? 24 : 42) : (currentScene === 3 || currentScene === 4 ? (isMobile ? 10 : 18) : 0);
+
+        while (petals.length < targetPetals) petals.push(newPetal(petals.length > 4));
+        if (petals.length > targetPetals && targetPetals === 0) petals.pop();
+
+        if ((currentScene === 3 || currentScene === 4 || isYes) && tick % (isYes ? 18 : 55) === 0) {
+          hearts.push({
+            x: width * (0.1 + Math.random() * 0.8),
+            y: height + 20,
+            vx: (Math.random() - 0.5) * 0.45,
+            vy: isYes ? -1.4 - Math.random() : -0.7 - Math.random() * 0.5,
+            size: 8 + Math.random() * 9,
+            alpha: isYes ? 0.72 : 0.42,
+            life: 0,
+            maxLife: 240,
+            color: HEART_COLORS[Math.floor(Math.random() * HEART_COLORS.length)]
+          });
+        }
+
+        if (isYes && tick % 48 === 12) spawnFirework();
+
+        for (const e of embers) {
+          e.phase += 0.025;
+          e.x += e.vx + Math.sin(e.phase) * 0.12;
+          e.y += e.vy;
+          if (e.y < -10) { e.y = height + 10; e.x = Math.random() * width; }
+          if (e.x < -10) e.x = width + 10;
+          if (e.x > width + 10) e.x = -10;
+          ctx.save();
+          ctx.globalAlpha = e.alpha * (0.65 + 0.35 * Math.sin(e.phase * 1.4));
+          ctx.fillStyle = e.color;
+          ctx.shadowBlur = 10;
+          ctx.shadowColor = e.color;
+          ctx.beginPath();
+          ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        for (let i = petals.length - 1; i >= 0; i--) {
+          const p = petals[i];
+          p.sway += 0.03;
+          p.x += p.vx + Math.sin(p.sway) * 0.45;
+          p.y += p.vy;
+          p.angle += p.spin;
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.moveTo(0, -p.size);
+          ctx.bezierCurveTo(p.size * 0.85, -p.size * 0.5, p.size * 0.7, p.size * 0.8, 0, p.size);
+          ctx.bezierCurveTo(-p.size * 0.7, p.size * 0.7, -p.size * 0.65, -p.size * 0.45, 0, -p.size);
+          ctx.fill();
+          ctx.restore();
+          if (p.y > height + 30) {
+            if (targetPetals > 0) petals[i] = newPetal(true);
+            else petals.splice(i, 1);
+          }
+        }
+
+        for (let i = hearts.length - 1; i >= 0; i--) {
+          const h = hearts[i];
+          h.life++;
+          h.x += h.vx + Math.sin(h.life * 0.08) * 0.25;
+          h.y += h.vy;
+          const prog = h.life / h.maxLife;
+          drawHeart(ctx, h.x, h.y, h.size, h.color, h.alpha * (1 - prog * prog));
+          if (h.life >= h.maxLife || h.y < -40) hearts.splice(i, 1);
+        }
+
+        for (let i = fireworks.length - 1; i >= 0; i--) {
+          const fw = fireworks[i];
+          fw.x += fw.vx;
+          fw.y += fw.vy;
+          fw.vy += 0.032;
+          fw.vx *= 0.985;
+          fw.alpha -= fw.decay;
+          if (fw.alpha <= 0) { fireworks.splice(i, 1); continue; }
+          ctx.save();
+          ctx.globalAlpha = fw.alpha;
+          ctx.fillStyle = fw.color;
+          ctx.shadowBlur = 12;
+          ctx.shadowColor = fw.color;
+          ctx.beginPath();
+          ctx.arc(fw.x, fw.y, fw.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    })();
+
+    populateContent();
+    runTypewriter();
+    updateNavState();
+  </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#050505" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Taniya, Will You Be Mine? — Taniya Proposal</title>
+  <meta name="description" content="A cinematic romantic digital love letter dedicated to Taniya from Mehedi Hasan." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Taniya, Will You Be Mine?" />
+  <meta property="og:description" content="A cinematic romantic digital love letter dedicated to Taniya from Mehedi Hasan." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050505'/%3E%3Cpath d='M32 52C32 52 10 38.2 10 22.8C10 15.8 15.4 10.5 22.1 10.5C26.4 10.5 30.1 12.8 32 16.1C33.9 12.8 37.6 10.5 41.9 10.5C48.6 10.5 54 15.8 54 22.8C54 38.2 32 52 32 52Z' fill='%23E50936'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-black: #050505;
+      --burgundy: #380611;
+      --crimson: #E50936;
+      --pink: #FF8FAB;
+      --rose: #FFC0CB;
+      --white: #FFFFFF;
+      --font-serif: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-black);
+      color: var(--white);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    ::selection {
+      background: rgba(229, 9, 54, 0.35);
+      color: var(--white);
+    }
+
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .app-shell {
+      position: relative;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      z-index: 20;
+    }
+
+    /* Sticky Website Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      width: 100%;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(5, 5, 5, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    .header-inner {
+      max-width: 1440px;
+      height: 64px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-btn {
+      background: none;
+      border: none;
+      color: var(--white);
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+
+    .brand-btn:hover {
+      color: var(--rose);
+    }
+
+    /* Desktop Chapter Nav */
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 26px;
+      list-style: none;
+    }
+
+    .nav-chapter-btn {
+      background: none;
+      border: none;
+      border-bottom: 1.5px solid transparent;
+      padding: 8px 0;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.3);
+      cursor: default;
+      white-space: nowrap;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-chapter-btn.reachable {
+      color: rgba(255, 255, 255, 0.68);
+      cursor: pointer;
+    }
+
+    .nav-chapter-btn.reachable:hover {
+      color: var(--rose);
+      border-bottom-color: rgba(255, 143, 171, 0.45);
+    }
+
+    .nav-chapter-btn.active {
+      color: var(--white);
+      font-weight: 600;
+      border-bottom-color: var(--crimson);
+    }
+
+    /* Mobile Progress Dots */
+    .mobile-progress {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot-btn {
+      background: none;
+      border: none;
+      min-height: 44px;
+      min-width: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: default;
+    }
+
+    .dot-btn.reachable {
+      cursor: pointer;
+    }
+
+    .dot-bar {
+      display: block;
+      height: 6px;
+      width: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .dot-btn.reachable .dot-bar {
+      background: rgba(255, 143, 171, 0.6);
+    }
+
+    .dot-btn.active .dot-bar {
+      width: 24px;
+      background: linear-gradient(90deg, var(--crimson), var(--pink));
+      box-shadow: 0 0 10px rgba(229, 9, 54, 0.75);
+    }
+
+    /* Audio Controls */
+    .audio-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .ctrl-btn {
+      min-height: 40px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(255, 255, 255, 0.88);
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .ctrl-btn:hover {
+      border-color: rgba(255, 143, 171, 0.55);
+      color: var(--white);
+    }
+
+    .ctrl-btn.active {
+      border-color: rgba(255, 143, 171, 0.65);
+      background: rgba(56, 6, 17, 0.82);
+      color: var(--rose);
+      box-shadow: 0 0 18px rgba(229, 9, 54, 0.32);
+    }
+
+    .ctrl-btn.muted {
+      color: rgba(255, 255, 255, 0.42);
+      border-color: rgba(255, 255, 255, 0.1);
+      background: transparent;
+    }
+
+    .sfx-text {
+      display: none;
+    }
+
+    /* Main Stage & Scenes */
+    .main-stage {
+      flex: 1;
+      width: 100%;
+      position: relative;
+    }
+
+    .scene {
+      display: none;
+      position: relative;
+      min-height: calc(100dvh - 118px);
+      width: 100%;
+      align-items: center;
+      padding: 48px 20px;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .scene.active {
+      display: flex;
+      opacity: 1;
+      animation: sceneFadeIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .scene-spotlight {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .grid-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .copy-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .centered-col {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .kicker {
+      font-size: 0.75rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(255, 143, 171, 0.88);
+      margin-bottom: 20px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 6vw, 5rem);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: var(--white);
+      text-wrap: balance;
+      min-height: 1.2em;
+    }
+
+    .caret {
+      display: inline-block;
+      width: 2px;
+      height: 0.82em;
+      margin-left: 5px;
+      vertical-align: middle;
+      background: var(--pink);
+      animation: blink 0.9s infinite;
+    }
+
+    .lead-text {
+      margin-top: 22px;
+      font-size: clamp(1rem, 2.2vw, 1.35rem);
+      line-height: 1.65;
+      color: rgba(255, 192, 203, 0.92);
+      max-width: 560px;
+      text-wrap: balance;
+    }
+
+    /* Scene 2 Story Lines */
+    .story-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      max-width: 680px;
+    }
+
+    .story-line {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 3vw, 2.15rem);
+      line-height: 1.36;
+      color: rgba(255, 255, 255, 0.95);
+      text-wrap: balance;
+    }
+
+    .story-line.highlight {
+      font-style: italic;
+      font-size: clamp(1.5rem, 3.5vw, 2.55rem);
+      color: var(--rose);
+    }
+
+    .hairline {
+      width: 80px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--crimson), rgba(255, 143, 171, 0.35));
+      margin: 28px 0;
+    }
+
+    .editorial-card {
+      display: none;
+      position: relative;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 143, 171, 0.2);
+      background: radial-gradient(circle at 30% 30%, rgba(229, 9, 54, 0.25), rgba(56, 6, 17, 0.72) 55%, #090204 100%);
+      aspect-ratio: 4 / 5;
+      padding: 36px;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+
+    .editorial-card::before {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      top: 15%;
+      right: -30px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 143, 171, 0.28), transparent 70%);
+      filter: blur(22px);
+    }
+
+    /* Glowing Heart & Glowing Rose */
+    .heart-halo {
+      position: relative;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 143, 171, 0.16);
+      background: rgba(56, 6, 17, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+    }
+
+    .heart-halo::after {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      border-radius: 50%;
+      border: 1px solid rgba(229, 9, 54, 0.22);
+    }
+
+    .glowing-heart-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .glowing-heart-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -24px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(229, 9, 54, 0.45) 0%, rgba(255, 143, 171, 0.16) 52%, transparent 74%);
+      filter: blur(18px);
+      animation: auraBreathe 5.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .heart-svg {
+      position: relative;
+      width: 82px;
+      height: 82px;
+      animation: heartbeat 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+
+    .rose-stage {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rose-stage::before {
+      content: "";
+      position: absolute;
+      inset: -16px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(229, 9, 54, 0.48) 0%, rgba(255, 143, 171, 0.18) 45%, transparent 72%);
+      filter: blur(22px);
+      animation: auraBreathe 6s ease-in-out infinite;
+    }
+
+    .rose-svg {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      animation: roseFloat 7s ease-in-out infinite;
+      filter: drop-shadow(0 0 26px rgba(229, 9, 54, 0.65));
+    }
+
+    /* Buttons */
+    .btn-row {
+      margin-top: 38px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: center;
+      gap: 14px;
+      width: 100%;
+      max-width: 580px;
+    }
+
+    .btn-primary {
+      min-height: 52px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(90deg, var(--crimson), #F23863, var(--pink));
+      color: var(--white);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 0 26px rgba(229, 9, 54, 0.46), 0 0 50px rgba(255, 143, 171, 0.22);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 36px rgba(229, 9, 54, 0.7), 0 0 68px rgba(255, 143, 171, 0.36);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      min-height: 52px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 143, 171, 0.5);
+      background: rgba(56, 6, 17, 0.52);
+      color: var(--white);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 0 20px rgba(229, 9, 54, 0.25);
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(229, 9, 54, 0.24);
+      border-color: var(--pink);
+    }
+
+    .btn-transparent {
+      min-height: 52px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--white);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .btn-transparent:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 192, 203, 0.75);
+    }
+
+    .proposal-heading {
+      font-family: var(--font-serif);
+      font-size: clamp(2.6rem, 6.5vw, 5.25rem);
+      font-weight: 600;
+      line-height: 1.06;
+      color: var(--white);
+      text-shadow: 0 0 24px rgba(229, 9, 54, 0.4);
+      text-wrap: balance;
+    }
+
+    .proposal-heading .name-line {
+      display: block;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--rose);
+      margin-bottom: 4px;
+    }
+
+    .signature-box {
+      margin-top: 36px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(255, 143, 171, 0.26);
+      width: 100%;
+      max-width: 320px;
+    }
+
+    .signature-intro {
+      font-size: 0.9rem;
+      color: rgba(255, 192, 203, 0.8);
+    }
+
+    .signature-name {
+      margin-top: 8px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 2.1rem;
+      color: var(--white);
+    }
+
+    /* Staggered reveals */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    .scene.active .reveal {
+      animation: fadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .delay-1 { animation-delay: 0.15s !important; }
+    .delay-2 { animation-delay: 0.5s !important; }
+    .delay-3 { animation-delay: 0.95s !important; }
+    .delay-4 { animation-delay: 1.4s !important; }
+    .delay-5 { animation-delay: 1.85s !important; }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(5, 5, 5, 0.9);
+      padding: 14px 20px calc(14px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .footer-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.42);
+      text-align: center;
+    }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 640px) {
+      .header-inner { padding: 0 32px; }
+      .scene { padding: 64px 32px; }
+      .btn-row { flex-direction: row; align-items: center; gap: 20px; }
+      .heart-halo { width: 250px; height: 250px; }
+      .rose-stage { width: 260px; height: 260px; }
+      .footer-inner { flex-direction: row; text-align: left; }
+    }
+
+    @media (min-width: 1024px) {
+      .header-inner { padding: 0 56px; }
+      .scene { padding: 72px 56px; }
+      .desktop-nav { display: flex; }
+      .mobile-progress { display: none; }
+      .sfx-text { display: inline; }
+      .grid-split {
+        grid-template-columns: 7fr 5fr;
+        gap: 64px;
+      }
+      .grid-split.reverse {
+        grid-template-columns: 5fr 7fr;
+      }
+      .copy-col {
+        align-items: flex-start;
+        text-align: left;
+      }
+      .editorial-card { display: flex; }
+      .heart-halo { width: 320px; height: 320px; }
+      .rose-stage { width: 300px; height: 300px; }
+    }
+
+    /* Animations */
+    @keyframes sceneFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 18px rgba(229, 9, 54, 0.55)); }
+      18% { transform: scale(1.09); filter: drop-shadow(0 0 28px rgba(255, 143, 171, 0.78)); }
+      32% { transform: scale(1.01); filter: drop-shadow(0 0 20px rgba(229, 9, 54, 0.6)); }
+      46% { transform: scale(1.06); filter: drop-shadow(0 0 26px rgba(255, 143, 171, 0.7)); }
+    }
+
+    @keyframes roseFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-10px) scale(1.02); }
+    }
+
+    @keyframes auraBreathe {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.75; transform: scale(1.08); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .heart-svg, .rose-svg, .glowing-heart-wrap::before, .rose-stage::before, .caret {
+        animation: none !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- Top Website Header -->
+    <header class="site-header">
+      <div class="header-inner">
+        <button type="button" id="brand-home" class="brand-btn">Taniya Proposal</button>
+
+        <nav aria-label="Story chapters">
+          <ul class="desktop-nav" id="desktop-nav">
+            <li><button type="button" class="nav-chapter-btn active" data-scene="1">01. Beginning</button></li>
+            <li><button type="button" class="nav-chapter-btn" data-scene="2">02. Our Story</button></li>
+            <li><button type="button" class="nav-chapter-btn" data-scene="3">03. Confession</button></li>
+            <li><button type="button" class="nav-chapter-btn" data-scene="4">04. Proposal</button></li>
+            <li><button type="button" class="nav-chapter-btn" data-scene="5">05. Answer</button></li>
+          </ul>
+          <div class="mobile-progress" id="mobile-progress">
+            <button type="button" class="dot-btn active" data-scene="1" aria-label="Scene 1"><span class="dot-bar"></span></button>
+            <button type="button" class="dot-btn" data-scene="2" aria-label="Scene 2"><span class="dot-bar"></span></button>
+            <button type="button" class="dot-btn" data-scene="3" aria-label="Scene 3"><span class="dot-bar"></span></button>
+            <button type="button" class="dot-btn" data-scene="4" aria-label="Scene 4"><span class="dot-bar"></span></button>
+            <button type="button" class="dot-btn" data-scene="5" aria-label="Scene 5"><span class="dot-bar"></span></button>
+          </div>
+        </nav>
+
+        <div class="audio-controls">
+          <button type="button" id="btn-sfx" class="ctrl-btn" aria-pressed="true" aria-label="Toggle sound effects">
+            <span id="sfx-icon">🔊</span>
+            <span class="sfx-text">SFX</span>
+          </button>
+          <button type="button" id="btn-music" class="ctrl-btn" aria-pressed="false" aria-label="Play or pause music">
+            <span>🎵</span>
+            <span id="music-label">Play Music</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-stage">
+      <!-- SCENE 01 — THE BEGINNING -->
+      <section id="scene-1" class="scene active" aria-label="The Beginning">
+        <div class="scene-spotlight" style="background: radial-gradient(circle at 70% 45%, rgba(229,9,54,0.2) 0%, rgba(56,6,17,0.58) 38%, rgba(5,5,5,0) 72%);"></div>
+        <div class="container">
+          <div class="grid-split">
+            <div class="copy-col">
+              <p class="kicker reveal delay-1" id="s1-label"></p>
+              <h1 class="hero-title"><span id="typed-greeting"></span><span id="greeting-caret" class="caret" aria-hidden="true"></span></h1>
+              <p class="lead-text reveal delay-3" id="s1-subtitle"></p>
+              <div style="margin-top: 38px;" class="reveal delay-4">
+                <button type="button" class="btn-primary" id="btn-to-s2"></button>
+              </div>
+            </div>
+            <div class="reveal delay-1">
+              <div class="heart-halo">
+                <div class="glowing-heart-wrap">
+                  <svg class="heart-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="hGrad1" x1="12" y1="12" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#FF8FAB"/><stop offset="45%" stop-color="#E50936"/><stop offset="100%" stop-color="#8E0522"/>
+                      </linearGradient>
+                    </defs>
+                    <path d="M32 54C32 54 9 39.2 9 23.2C9 15.6 15.1 10 22.3 10C26.9 10 30.2 12.4 32 16C33.8 12.4 37.1 10 41.7 10C48.9 10 55 15.6 55 23.2C55 39.2 32 54 32 54Z" fill="url(#hGrad1)"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 02 — A LITTLE STORY -->
+      <section id="scene-2" class="scene" aria-label="A Little Story">
+        <div class="scene-spotlight" style="background: radial-gradient(circle at 30% 45%, rgba(56,6,17,0.7) 0%, rgba(255,143,171,0.1) 38%, rgba(5,5,5,0) 72%);"></div>
+        <div class="container">
+          <div class="grid-split">
+            <div class="copy-col">
+              <p class="kicker reveal delay-1" id="s2-label"></p>
+              <div class="story-lines">
+                <p class="story-line reveal delay-1" id="s2-l1"></p>
+                <p class="story-line reveal delay-2" id="s2-l2"></p>
+                <p class="story-line highlight reveal delay-3" id="s2-l3"></p>
+              </div>
+              <div class="hairline reveal delay-4"></div>
+              <p class="lead-text reveal delay-4" style="margin-top: 0;" id="s2-closing"></p>
+              <div style="margin-top: 38px;" class="reveal delay-5">
+                <button type="button" class="btn-secondary" id="btn-to-s3"></button>
+              </div>
+            </div>
+            <div class="editorial-card reveal delay-2">
+              <p class="kicker" style="margin-bottom: 10px;">Dedicated to Taniya</p>
+              <p style="font-family: var(--font-serif); font-style: italic; font-size: 1.75rem; line-height: 1.35; color: rgba(255,255,255,0.95);">
+                “Ordinary moments quietly turn unforgettable with the right person.”
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 03 — MY CONFESSION -->
+      <section id="scene-3" class="scene" aria-label="My Confession">
+        <div class="scene-spotlight" style="background: radial-gradient(circle at 35% 48%, rgba(229,9,54,0.24) 0%, rgba(56,6,17,0.56) 36%, rgba(5,5,5,0) 72%);"></div>
+        <div class="container">
+          <div class="grid-split reverse">
+            <div class="reveal delay-1">
+              <div class="rose-stage">
+                <svg class="rose-svg" viewBox="0 0 200 220" fill="none" aria-label="Glowing crimson red rose">
+                  <defs>
+                    <radialGradient id="petalOuter" cx="50%" cy="42%" r="55%">
+                      <stop offset="0%" stop-color="#E50936"/>
+                      <stop offset="65%" stop-color="#8A0723"/>
+                      <stop offset="100%" stop-color="#380611"/>
+                    </radialGradient>
+                    <radialGradient id="petalInner" cx="45%" cy="38%" r="55%">
+                      <stop offset="0%" stop-color="#FF8FAB"/>
+                      <stop offset="40%" stop-color="#E50936"/>
+                      <stop offset="100%" stop-color="#6E061C"/>
+                    </radialGradient>
+                  </defs>
+                  <!-- Stem & Leaves -->
+                  <path d="M100 134 C99 162 98 188 100 212" stroke="#2D5E40" stroke-width="5" stroke-linecap="round"/>
+                  <path d="M99 168 C74 162 63 148 70 138 C82 142 93 153 99 168Z" fill="#2A583B"/>
+                  <path d="M100 182 C124 176 136 164 129 154 C117 157 107 167 100 182Z" fill="#356E4B"/>
+                  <!-- Outer Petals -->
+                  <path d="M100 138 C64 134 40 105 46 72 C52 46 76 34 100 40 C124 34 148 46 154 72 C160 105 136 134 100 138Z" fill="url(#petalOuter)"/>
+                  <path d="M54 88 C42 66 56 38 82 36 C96 35 104 44 100 62 C95 85 72 104 54 88Z" fill="#A8082A" opacity="0.88"/>
+                  <path d="M146 88 C158 66 144 38 118 36 C104 35 96 44 100 62 C105 85 128 104 146 88Z" fill="#940624" opacity="0.88"/>
+                  <!-- Middle & Inner Rose Spiral -->
+                  <path d="M100 124 C74 120 58 98 64 74 C70 50 100 38 100 38 C100 38 130 50 136 74 C142 98 126 120 100 124Z" fill="url(#petalInner)"/>
+                  <path d="M100 108 C83 105 74 90 79 73 C84 58 100 52 100 52 C100 52 116 58 121 73 C126 90 117 105 100 108Z" fill="#E50936"/>
+                  <path d="M100 92 C90 90 85 81 89 71 C93 62 107 62 111 71 C115 81 110 90 100 92Z" fill="#FF8FAB" opacity="0.65"/>
+                  <path d="M96 78 C96 71 105 69 107 76 C108 82 101 86 95 83" stroke="#FFC0CB" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+                  <!-- Dewdrops -->
+                  <circle cx="74" cy="70" r="2" fill="#FFFFFF" opacity="0.85"/>
+                  <circle cx="122" cy="84" r="2.2" fill="#FFFFFF" opacity="0.8"/>
+                  <circle cx="88" cy="108" r="1.6" fill="#FFC0CB" opacity="0.8"/>
+                </svg>
+              </div>
+            </div>
+            <div class="copy-col">
+              <p class="kicker reveal delay-1" id="s3-label"></p>
+              <p class="lead-text reveal delay-2" style="margin-top: 0; margin-bottom: 18px;" id="s3-opening"></p>
+              <h2 class="hero-title" style="font-size: clamp(2rem, 4.5vw, 3.75rem); min-height: auto;" id="s3-confession"></h2>
+              <p class="lead-text reveal delay-4" id="s3-promise"></p>
+              <div style="margin-top: 38px;" class="reveal delay-5">
+                <button type="button" class="btn-primary" id="btn-to-s4"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 04 — THE PROPOSAL -->
+      <section id="scene-4" class="scene" aria-label="The Proposal">
+        <div class="scene-spotlight" style="background: radial-gradient(circle at 50% 42%, rgba(229,9,54,0.3) 0%, rgba(255,143,171,0.14) 36%, rgba(56,6,17,0.48) 58%, rgba(5,5,5,0) 80%);"></div>
+        <div class="container">
+          <div class="centered-col">
+            <p class="kicker reveal delay-1" id="s4-label"></p>
+            <div class="glowing-heart-wrap reveal delay-1" style="margin-bottom: 28px;">
+              <svg class="heart-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="hGrad2" x1="12" y1="12" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FF8FAB"/><stop offset="45%" stop-color="#E50936"/><stop offset="100%" stop-color="#8E0522"/>
+                  </linearGradient>
+                </defs>
+                <path d="M32 54C32 54 9 39.2 9 23.2C9 15.6 15.1 10 22.3 10C26.9 10 30.2 12.4 32 16C33.8 12.4 37.1 10 41.7 10C48.9 10 55 15.6 55 23.2C55 39.2 32 54 32 54Z" fill="url(#hGrad2)"/>
+              </svg>
+            </div>
+            <h1 class="proposal-heading reveal delay-2">
+              <span class="name-line" id="s4-top"></span>
+              <span id="s4-question"></span>
+            </h1>
+            <p class="lead-text reveal delay-3" style="max-width: 640px;" id="s4-support"></p>
+            <div class="btn-row reveal delay-4">
+              <button type="button" class="btn-primary" id="btn-yes"></button>
+              <button type="button" class="btn-transparent" id="btn-time"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 05 — HER ANSWER -->
+      <section id="scene-5" class="scene" aria-label="Her Answer">
+        <div id="s5-spotlight" class="scene-spotlight"></div>
+        <div class="container">
+          <div class="centered-col">
+            <p class="kicker reveal delay-1" id="s5-label"></p>
+            <div id="s5-visual" class="reveal delay-1" style="margin-bottom: 28px;"></div>
+            <h1 class="hero-title reveal delay-2" style="min-height: auto;" id="s5-headline"></h1>
+            <div id="s5-body" class="lead-text reveal delay-3" style="max-width: 600px;"></div>
+            <div class="signature-box reveal delay-4">
+              <p class="signature-intro" id="s5-sig-intro"></p>
+              <p class="signature-name" id="s5-sig-name"></p>
+            </div>
+            <div style="margin-top: 38px;" class="reveal delay-5">
+              <button type="button" class="btn-secondary" id="btn-replay"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span id="footer-project">Taniya Proposal</span>
+        <span id="footer-dedication">Written by Mehedi Hasan · Dedicated to Taniya</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    /* ============================================================
+       EDITABLE CONFIGURATION — Change any name or message here
+       ============================================================ */
+    const CONFIG = {
+      projectName: "Taniya Proposal",
+      senderName: "Mehedi Hasan",
+      recipientName: "Taniya",
+      customAudioUrl: "./romantic-theme.mp3", // Optional MP3 in the same folder
+      scene1: {
+        label: "Scene 01 · The Beginning",
+        greeting: "Hey Taniya... ❤️",
+        subtitle: "There is something special I've been wanting to tell you.",
+        buttonText: "BEGIN OUR STORY →"
+      },
+      scene2: {
+        label: "Scene 02 · A Little Story",
+        line1: "Sometimes, someone comes into your life unexpectedly...",
+        line2: "And slowly, ordinary conversations start feeling a little more special.",
+        line3: "I don't know exactly when it happened, but somewhere along the way, you became someone special to me, Taniya.",
+        closing: "Every little conversation gives me another reason to smile.",
+        buttonText: "LET ME TELL YOU MORE →"
+      },
+      scene3: {
+        label: "Scene 03 · My Confession",
+        opening: "There's something I don't want to keep hidden anymore...",
+        confession: "I've started feeling something more than friendship for you.",
+        promise: "And honestly, I'd love the chance to get to know you more, care for you, and create beautiful memories together.",
+        buttonText: "ONE LAST QUESTION... →"
+      },
+      scene4: {
+        label: "Scene 04 · The Proposal",
+        headingTop: "Taniya,",
+        headingQuestion: "Will You Be Mine? ❤️",
+        supporting: "I can't promise that every moment will be perfect, but I can promise honesty, care, respect, and a genuine desire to make beautiful memories with you.",
+        yesButtonText: "YES, LET'S GIVE IT A CHANCE ❤️",
+        timeButtonText: "I NEED SOME TIME 🤍"
+      },
+      scene5Yes: {
+        label: "Scene 05 · A New Beginning",
+        headline: "You just made my heart smile, Taniya! ❤️",
+        paragraphs: ["Here's to the beautiful memories we may create together."],
+        signatureIntro: "With all my sincerity,",
+        signatureName: "Mehedi Hasan ❤️",
+        replayButtonText: "↺ EXPERIENCE IT AGAIN"
+      },
+      scene5Time: {
+        label: "Scene 05 · With Care & Respect",
+        headline: "That's completely okay, Taniya. 🤍",
+        paragraphs: [
+          "Take your time. I respect your feelings, and there's absolutely no pressure.",
+          "Thank you for being honest with me."
+        ],
+        signatureIntro: "With warmth and respect,",
+        signatureName: "Mehedi Hasan",
+        replayButtonText: "↺ EXPERIENCE IT AGAIN"
+      }
+    };
+
+    /* ============================================================
+       AUDIO ENGINE (Never autoplays; Web Audio Piano + Optional MP3)
+       ============================================================ */
+    const AudioEngine = (() => {
+      let ctx = null;
+      let masterGain = null;
+      let musicTimer = null;
+      let customAudio = null;
+      let usingCustom = false;
+      let isPlaying = false;
+      let sfxEnabled = true;
+      let chordIndex = 0;
+
+      const chords = [
+        [174.61, 220.0, 261.63, 329.63, 440.0],
+        [146.83, 220.0, 261.63, 329.63, 392.0],
+        [116.54, 174.61, 220.0, 293.66, 349.23],
+        [130.81, 196.0, 220.0, 293.66, 329.63]
+      ];
+
+      function ensureContext() {
+        if (!ctx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          ctx = new Ctx();
+          masterGain = ctx.createGain();
+          masterGain.gain.value = 0.28;
+          masterGain.connect(ctx.destination);
+        }
+        if (ctx.state === "suspended") ctx.resume();
+        return ctx;
+      }
+
+      function playChord() {
+        if (!ctx || !masterGain || !isPlaying || usingCustom) return;
+        const notes = chords[chordIndex % chords.length];
+        chordIndex++;
+        const now = ctx.currentTime;
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const filter = ctx.createBiquadFilter();
+          const gain = ctx.createGain();
+          osc.type = idx === 0 ? "sine" : "triangle";
+          osc.frequency.setValueAtTime(freq, now);
+          filter.type = "lowpass";
+          filter.frequency.setValueAtTime(950, now);
+          const start = now + idx * 0.24;
+          const peak = idx === 0 ? 0.14 : 0.065;
+          gain.gain.setValueAtTime(0.0001, start);
+          gain.gain.exponentialRampToValueAtTime(peak, start + 0.35);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + 3.4);
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(masterGain);
+          osc.start(start);
+          osc.stop(start + 3.5);
+        });
+      }
+
+      async function startMusic() {
+        if (isPlaying) return true;
+        isPlaying = true;
+        try {
+          const res = await fetch(CONFIG.customAudioUrl, { method: "HEAD" });
+          const type = res.headers.get("content-type") || "";
+          if (res.ok && type.startsWith("audio/")) {
+            usingCustom = true;
+            customAudio = new Audio(CONFIG.customAudioUrl);
+            customAudio.loop = true;
+            customAudio.volume = 0.45;
+            await customAudio.play();
+            return true;
+          }
+        } catch (e) {}
+        usingCustom = false;
+        if (!ensureContext()) { isPlaying = false; return false; }
+        playChord();
+        musicTimer = setInterval(playChord, 3600);
+        return true;
+      }
+
+      function stopMusic() {
+        isPlaying = false;
+        if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
+        if (customAudio) { customAudio.pause(); customAudio.currentTime = 0; customAudio = null; }
+        usingCustom = false;
+      }
+
+      function playNotes(freqs, step, peak, type = "sine") {
+        if (!sfxEnabled) return;
+        const c = ensureContext();
+        if (!c) return;
+        const now = c.currentTime;
+        freqs.forEach((f, idx) => {
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(f, now + idx * step);
+          gain.gain.setValueAtTime(0.0001, now + idx * step);
+          gain.gain.exponentialRampToValueAtTime(peak, now + idx * step + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * step + 0.9);
+          osc.connect(gain);
+          gain.connect(c.destination);
+          osc.start(now + idx * step);
+          osc.stop(now + idx * step + 1);
+        });
+      }
+
+      return {
+        startMusic,
+        stopMusic,
+        isMusicPlaying: () => isPlaying,
+        setSfx: (v) => { sfxEnabled = v; },
+        getSfx: () => sfxEnabled,
+        playTransition: () => playNotes([523.25, 659.25, 783.99], 0.07, 0.04),
+        playSpark: () => {
+          const n = [659.25, 783.99, 880, 1046.5];
+          playNotes([n[Math.floor(Math.random() * n.length)]], 0, 0.025);
+        },
+        playYes: () => playNotes([349.23, 440, 523.25, 659.25, 880, 1046.5], 0.085, 0.055, "triangle"),
+        playTime: () => playNotes([349.23, 440, 523.25], 0.14, 0.035)
+      };
+    })();
+
+    /* ============================================================
+       STATE & SCENE NAVIGATION
+       ============================================================ */
+    let currentScene = 1;
+    let maxReached = 1;
+    let currentAnswer = null;
+    let typingTimer = null;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function populateContent() {
+      document.getElementById("brand-home").textContent = CONFIG.projectName;
+      document.getElementById("footer-project").textContent = CONFIG.projectName;
+      document.getElementById("footer-dedication").textContent =
+        "Written by " + CONFIG.senderName + " · Dedicated to " + CONFIG.recipientName;
+
+      document.getElementById("s1-label").textContent = CONFIG.scene1.label;
+      document.getElementById("s1-subtitle").textContent = CONFIG.scene1.subtitle;
+      document.getElementById("btn-to-s2").textContent = CONFIG.scene1.buttonText;
+
+      document.getElementById("s2-label").textContent = CONFIG.scene2.label;
+      document.getElementById("s2-l1").textContent = CONFIG.scene2.line1;
+      document.getElementById("s2-l2").textContent = CONFIG.scene2.line2;
+      document.getElementById("s2-l3").textContent = CONFIG.scene2.line3;
+      document.getElementById("s2-closing").textContent = CONFIG.scene2.closing;
+      document.getElementById("btn-to-s3").textContent = CONFIG.scene2.buttonText;
+
+      document.getElementById("s3-label").textContent = CONFIG.scene3.label;
+      document.getElementById("s3-opening").textContent = CONFIG.scene3.opening;
+      document.getElementById("s3-confession").textContent = CONFIG.scene3.confession;
+      document.getElementById("s3-promise").textContent = CONFIG.scene3.promise;
+      document.getElementById("btn-to-s4").textContent = CONFIG.scene3.buttonText;
+
+      document.getElementById("s4-label").textContent = CONFIG.scene4.label;
+      document.getElementById("s4-top").textContent = CONFIG.scene4.headingTop;
+      document.getElementById("s4-question").textContent = CONFIG.scene4.headingQuestion;
+      document.getElementById("s4-support").textContent = CONFIG.scene4.supporting;
+      document.getElementById("btn-yes").textContent = CONFIG.scene4.yesButtonText;
+      document.getElementById("btn-time").textContent = CONFIG.scene4.timeButtonText;
+    }
+
+    function runTypewriter() {
+      const target = document.getElementById("typed-greeting");
+      const caret = document.getElementById("greeting-caret");
+      const text = CONFIG.scene1.greeting;
+      if (typingTimer) { clearInterval(typingTimer); typingTimer = null; }
+      if (prefersReducedMotion) {
+        target.textContent = text;
+        caret.style.display = "none";
+        return;
+      }
+      target.textContent = "";
+      caret.style.display = "inline-block";
+      let i = 0;
+      setTimeout(() => {
+        typingTimer = setInterval(() => {
+          i++;
+          target.textContent = text.slice(0, i);
+          if (i >= text.length) {
+            clearInterval(typingTimer);
+            typingTimer = null;
+          }
+        }, 65);
+      }, 350);
+    }
+
+    function updateNavState() {
+      document.querySelectorAll(".nav-chapter-btn, .dot-btn").forEach((btn) => {
+        const s = Number(btn.getAttribute("data-scene"));
+        btn.classList.toggle("active", s === currentScene);
+        btn.classList.toggle("reachable", s <= maxReached && s < 5);
+      });
+    }
+
+    function goToScene(nextScene) {
+      document.getElementById("scene-" + currentScene).classList.remove("active");
+      currentScene = nextScene;
+      if (nextScene > maxReached) maxReached = nextScene;
+      const el = document.getElementById("scene-" + currentScene);
+      el.classList.add("active");
+      updateNavState();
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+      if (nextScene === 1) runTypewriter();
+    }
+
+    function renderScene5(answer) {
+      const data = answer === "yes" ? CONFIG.scene5Yes : CONFIG.scene5Time;
+      const spotlight = document.getElementById("s5-spotlight");
+      const visual = document.getElementById("s5-visual");
+
+      if (answer === "yes") {
+        spotlight.style.background =
+          "radial-gradient(circle at 50% 42%, rgba(229,9,54,0.34) 0%, rgba(255,143,171,0.16) 38%, rgba(56,6,17,0.5) 60%, rgba(5,5,5,0) 80%)";
+        visual.innerHTML = `<div class="glowing-heart-wrap"><svg class="heart-svg" viewBox="0 0 64 64" fill="none"><path d="M32 54C32 54 9 39.2 9 23.2C9 15.6 15.1 10 22.3 10C26.9 10 30.2 12.4 32 16C33.8 12.4 37.1 10 41.7 10C48.9 10 55 15.6 55 23.2C55 39.2 32 54 32 54Z" fill="#E50936"/></svg></div>`;
+      } else {
+        spotlight.style.background =
+          "radial-gradient(circle at 50% 42%, rgba(255,192,203,0.14) 0%, rgba(56,6,17,0.42) 42%, rgba(5,5,5,0) 75%)";
+        visual.innerHTML = `<div class="rose-stage" style="width:170px;height:170px;"><svg class="rose-svg" viewBox="0 0 200 220" fill="none"><path d="M100 134 C99 162 98 188 100 212" stroke="#2D5E40" stroke-width="5" stroke-linecap="round"/><path d="M100 138 C64 134 40 105 46 72 C52 46 76 34 100 40 C124 34 148 46 154 72 C160 105 136 134 100 138Z" fill="#8A0723"/><path d="M100 124 C74 120 58 98 64 74 C70 50 100 38 100 38 C100 38 130 50 136 74 C142 98 126 120 100 124Z" fill="#E50936"/><path d="M100 92 C90 90 85 81 89 71 C93 62 107 62 111 71 C115 81 110 90 100 92Z" fill="#FF8FAB" opacity="0.7"/></svg></div>`;
+      }
+
+      document.getElementById("s5-label").textContent = data.label;
+      document.getElementById("s5-headline").textContent = data.headline;
+      document.getElementById("s5-body").innerHTML = data.paragraphs
+        .map((p) => `<p style="margin-bottom: 12px;">${p}</p>`)
+        .join("");
+      document.getElementById("s5-sig-intro").textContent = data.signatureIntro;
+      document.getElementById("s5-sig-name").textContent = data.signatureName;
+      document.getElementById("btn-replay").textContent = data.replayButtonText;
+    }
+
+    document.getElementById("btn-to-s2").addEventListener("click", () => { AudioEngine.playTransition(); goToScene(2); });
+    document.getElementById("btn-to-s3").addEventListener("click", () => { AudioEngine.playTransition(); goToScene(3); });
+    document.getElementById("btn-to-s4").addEventListener("click", () => { AudioEngine.playTransition(); goToScene(4); });
+
+    document.getElementById("btn-yes").addEventListener("click", () => {
+      AudioEngine.playYes();
+      currentAnswer = "yes";
+      renderScene5("yes");
+      goToScene(5);
+    });
+
+    document.getElementById("btn-time").addEventListener("click", () => {
+      AudioEngine.playTime();
+      currentAnswer = "time";
+      renderScene5("time");
+      goToScene(5);
+    });
+
+    document.getElementById("btn-replay").addEventListener("click", () => {
+      AudioEngine.playTransition();
+      currentAnswer = null;
+      maxReached = 1;
+      goToScene(1);
+    });
+
+    document.getElementById("brand-home").addEventListener("click", () => {
+      AudioEngine.playTransition();
+      currentAnswer = null;
+      goToScene(1);
+    });
+
+    document.querySelectorAll(".nav-chapter-btn, .dot-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const s = Number(btn.getAttribute("data-scene"));
+        if (s <= maxReached && s < 5) {
+          AudioEngine.playTransition();
+          currentAnswer = null;
+          goToScene(s);
+        }
+      });
+    });
+
+    document.getElementById("btn-music").addEventListener("click", async () => {
+      const btn = document.getElementById("btn-music");
+      const label = document.getElementById("music-label");
+      if (AudioEngine.isMusicPlaying()) {
+        AudioEngine.stopMusic();
+        btn.classList.remove("active");
+        btn.setAttribute("aria-pressed", "false");
+        label.textContent = "Play Music";
+      } else {
+        const ok = await AudioEngine.startMusic();
+        if (ok) {
+          btn.classList.add("active");
+          btn.setAttribute("aria-pressed", "true");
+          label.textContent = "Music On";
+        }
+      }
+    });
+
+    document.getElementById("btn-sfx").addEventListener("click", () => {
+      const next = !AudioEngine.getSfx();
+      AudioEngine.setSfx(next);
+      const btn = document.getElementById("btn-sfx");
+      document.getElementById("sfx-icon").textContent = next ? "🔊" : "🔇";
+      btn.classList.toggle("muted", !next);
+      btn.setAttribute("aria-pressed", String(next));
+    });
+
+    /* ============================================================
+       CANVAS PARTICLES, ROSE PETALS, HEARTS & FIREWORKS
+       ============================================================ */
+    (() => {
+      const canvas = document.getElementById("fx-canvas");
+      const ctx = canvas.getContext("2d");
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+      const isMobile = width < 640;
+
+      const EMBER_COLORS = ["#E50936", "#FF8FAB", "#FFC0CB", "#FFFFFF"];
+      const PETAL_COLORS = ["#E50936", "#9E0B29", "#FF8FAB", "#C81E46"];
+      const HEART_COLORS = ["#E50936", "#FF8FAB", "#FFC0CB"];
+
+      const embers = Array.from({ length: isMobile ? 24 : 48 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.22,
+        vy: -0.15 - Math.random() * 0.3,
+        r: 1.1 + Math.random() * 2,
+        alpha: 0.25 + Math.random() * 0.55,
+        phase: Math.random() * Math.PI * 2,
+        color: EMBER_COLORS[Math.floor(Math.random() * EMBER_COLORS.length)]
+      }));
+
+      const petals = [];
+      const hearts = [];
+      const fireworks = [];
+
+      function newPetal(top) {
+        return {
+          x: Math.random() * width,
+          y: top ? -20 - Math.random() * 40 : Math.random() * height,
+          vx: (Math.random() - 0.4) * 0.5,
+          vy: 0.7 + Math.random() * 1.1,
+          size: 6 + Math.random() * 7,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.025,
+          sway: Math.random() * Math.PI * 2,
+          color: PETAL_COLORS[Math.floor(Math.random() * PETAL_COLORS.length)],
+          alpha: 0.45 + Math.random() * 0.38
+        };
+      }
+
+      function spawnTapHearts(x, y) {
+        if (prefersReducedMotion) return;
+        for (let i = 0; i < 5; i++) {
+          hearts.push({
+            x: x + (Math.random() - 0.5) * 18,
+            y: y + (Math.random() - 0.5) * 14,
+            vx: (Math.random() - 0.5) * 1.35,
+            vy: -1.1 - Math.random() * 1.6,
+            size: 10 + Math.random() * 9,
+            alpha: 0.9,
+            life: 0,
+            maxLife: 60 + Math.random() * 25,
+            color: HEART_COLORS[Math.floor(Math.random() * HEART_COLORS.length)]
+          });
+        }
+        if (hearts.length > 75) hearts.splice(0, hearts.length - 75);
+      }
+
+      function spawnFirework() {
+        const cx = width * (0.15 + Math.random() * 0.7);
+        const cy = height * (0.14 + Math.random() * 0.44);
+        const count = isMobile ? 22 : 34;
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + Math.random() * 0.12;
+          const speed = 1.4 + Math.random() * 3.4;
+          fireworks.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            r: 1.5 + Math.random() * 2,
+            alpha: 0.95,
+            decay: 0.012 + Math.random() * 0.012,
+            color: EMBER_COLORS[Math.floor(Math.random() * EMBER_COLORS.length)]
+          });
+        }
+        if (fireworks.length > 220) fireworks.splice(0, fireworks.length - 220);
+      }
+
+      function drawHeart(x, y, size, color, alpha) {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+        ctx.fillStyle = color;
+        ctx.translate(x, y);
+        const s = size * 0.5;
+        ctx.beginPath();
+        ctx.moveTo(0, s * 0.45);
+        ctx.bezierCurveTo(-s, -s * 0.25, -s * 0.55, -s * 1.15, 0, -s * 0.45);
+        ctx.bezierCurveTo(s * 0.55, -s * 1.15, s, -s * 0.25, 0, s * 0.45);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      window.addEventListener("resize", () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      window.addEventListener("pointerdown", (e) => {
+        spawnTapHearts(e.clientX, e.clientY);
+        if (!e.target.closest("button, a")) AudioEngine.playSpark();
+      });
+
+      if (prefersReducedMotion) {
+        for (const e of embers) {
+          ctx.globalAlpha = e.alpha * 0.7;
+          ctx.fillStyle = e.color;
+          ctx.beginPath();
+          ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        return;
+      }
+
+      let tick = 0;
+      function frame() {
+        tick++;
+        ctx.clearRect(0, 0, width, height);
+        const isYes = currentScene === 5 && currentAnswer === "yes";
+        const targetPetals = isYes ? (isMobile ? 24 : 42) : (currentScene === 3 || currentScene === 4 ? (isMobile ? 10 : 18) : 0);
+
+        while (petals.length < targetPetals) petals.push(newPetal(petals.length > 4));
+        if (petals.length > targetPetals && targetPetals === 0) petals.pop();
+
+        if ((currentScene === 3 || currentScene === 4 || isYes) && tick % (isYes ? 18 : 55) === 0) {
+          hearts.push({
+            x: width * (0.1 + Math.random() * 0.8),
+            y: height + 20,
+            vx: (Math.random() - 0.5) * 0.45,
+            vy: isYes ? -1.4 - Math.random() : -0.7 - Math.random() * 0.5,
+            size: 8 + Math.random() * 9,
+            alpha: isYes ? 0.72 : 0.42,
+            life: 0,
+            maxLife: 240,
+            color: HEART_COLORS[Math.floor(Math.random() * HEART_COLORS.length)]
+          });
+        }
+
+        if (isYes && tick % 48 === 12) spawnFirework();
+
+        for (const e of embers) {
+          e.phase += 0.025;
+          e.x += e.vx + Math.sin(e.phase) * 0.12;
+          e.y += e.vy;
+          if (e.y < -10) { e.y = height + 10; e.x = Math.random() * width; }
+          if (e.x < -10) e.x = width + 10;
+          if (e.x > width + 10) e.x = -10;
+          ctx.save();
+          ctx.globalAlpha = e.alpha * (0.65 + 0.35 * Math.sin(e.phase * 1.4));
+          ctx.fillStyle = e.color;
+          ctx.shadowBlur = 10;
+          ctx.shadowColor = e.color;
+          ctx.beginPath();
+          ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        for (let i = petals.length - 1; i >= 0; i--) {
+          const p = petals[i];
+          p.sway += 0.03;
+          p.x += p.vx + Math.sin(p.sway) * 0.45;
+          p.y += p.vy;
+          p.angle += p.spin;
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.moveTo(0, -p.size);
+          ctx.bezierCurveTo(p.size * 0.85, -p.size * 0.5, p.size * 0.7, p.size * 0.8, 0, p.size);
+          ctx.bezierCurveTo(-p.size * 0.7, p.size * 0.7, -p.size * 0.65, -p.size * 0.45, 0, -p.size);
+          ctx.fill();
+          ctx.restore();
+          if (p.y > height + 30) {
+            if (targetPetals > 0) petals[i] = newPetal(true);
+            else petals.splice(i, 1);
+          }
+        }
+
+        for (let i = hearts.length - 1; i >= 0; i--) {
+          const h = hearts[i];
+          h.life++;
+          h.x += h.vx + Math.sin(h.life * 0.08) * 0.25;
+          h.y += h.vy;
+          const prog = h.life / h.maxLife;
+          drawHeart(ctx, h.x, h.y, h.size, h.color, h.alpha * (1 - prog * prog));
+          if (h.life >= h.maxLife || h.y < -40) hearts.splice(i, 1);
+        }
+
+        for (let i = fireworks.length - 1; i >= 0; i--) {
+          const fw = fireworks[i];
+          fw.x += fw.vx;
+          fw.y += fw.vy;
+          fw.vy += 0.032;
+          fw.vx *= 0.985;
+          fw.alpha -= fw.decay;
+          if (fw.alpha <= 0) { fireworks.splice(i, 1); continue; }
+          ctx.save();
+          ctx.globalAlpha = fw.alpha;
+          ctx.fillStyle = fw.color;
+          ctx.shadowBlur = 12;
+          ctx.shadowColor = fw.color;
+          ctx.beginPath();
+          ctx.arc(fw.x, fw.y, fw.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    })();
+
+    populateContent();
+    runTypewriter();
+    updateNavState();
+  </script>
+</body>
+</html>
